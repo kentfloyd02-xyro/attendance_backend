@@ -4,10 +4,19 @@ import { createApp } from './app.js';
 import { connectDatabase } from './config/database.js';
 import { env } from './config/env.js';
 import { registerAttendanceSocketEmitter } from './modules/attendance/attendanceEngine.service.js';
+import { User } from './modules/users/user.model.js';
+import { seedDatabase } from './database/seed.js';
 
 async function bootstrap() {
   await connectDatabase();
   console.log('Connected to MongoDB');
+
+  const existingUsers = await User.countDocuments();
+  if (existingUsers === 0 || process.env.AUTO_SEED === 'true') {
+    console.log('Empty database detected (or AUTO_SEED=true). Running auto-seed...');
+    await seedDatabase();
+    console.log('Auto-seed completed successfully');
+  }
 
   const app = createApp();
   const server = http.createServer(app);
