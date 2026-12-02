@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+.mongodb-data/
+uploads/*
+!uploads/.gitkeep
+*.log
