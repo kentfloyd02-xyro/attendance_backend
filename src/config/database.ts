@@ -15,6 +15,7 @@ export async function connectDatabase(uri?: string): Promise<typeof mongoose> {
     // In local development, auto-boot persistent MongoDB if 127.0.0.1:27017 is not running
     const isLocalhost = targetUri.includes('127.0.0.1:27017') || targetUri.includes('localhost:27017');
     if (env.nodeEnv === 'development' && isLocalhost && !uri) {
+      // @ts-ignore - dev-only dependency
       const { MongoMemoryServer } = await import('mongodb-memory-server');
       const dbPath = path.resolve(process.cwd(), '.mongodb-data');
       if (!fs.existsSync(dbPath)) {
